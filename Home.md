@@ -1,31 +1,28 @@
 # WaterLinked DVL A50 BlueROV2 Integration & Operation
 
-
-
-## introduction
+## Introduction
 
 DVL - Doppler Velocity Logger - is a Hydro-acoustic unit which uses acoustic beams to measure distance to bottom surface and the velocity which the unit is moving across the surface. It estimates velocity relative to the sea bottom by sending acoustic waves from the four angled transducers and then measure the frequency shift (doppler effect) from the received echo. By combining the measurements of all four transducers and the time between each acoustic pulse, it is able to accurately estimate the speed and direction of the movement of vehicle.
 
-## DVL A50 Specs: 
+## DVL A50 Specs Summary  
 | **MECHANICAL**            |                                                               |
 |---------------------------|---------------------------------------------------------------|
 | Device diameter           | : 66 mm                                                       |
 | Device height             | : 25 mm                                                       |
-| Device weight (air)       | : 250 grams                                                   |
-| Device weight (submerged) | : 185 grams                                                   |
-| Depth rating              | : 300 meters                                                  |
+| Device weight (air)       | : 250 g                                                       |
+| Device weight (submerged) | : 185 g                                                       |
+| Depth rating              | : 300 m                                                       |
 | Materials                 | : Stainless steel 316 (housing) +  PEEK (transducer caps)     |
 | Operating temperature     | : -5 to 60 °C                                                 |
-| **ELECTRICAL / INTERFACE** |                                                            |
-| Input voltage             | : 10-30 V                                                     |
+| **ELECTRICAL / INTERFACE**|                                                               |
+| Input voltage             | : 10 - 30 V                                                   |
 | Power consumption         | : 0.25 A at 12V                                               |
 | Power-on current surge    | : 1.25 A at 12V                                               |
-| Physical interface        | : 8 wires (pwr/serial/Ethernet)                               |
-|                           | : 3 meter cable (PUR 6.7 mm diameter)   with interface module |
+| Physical interface        | : 8 wires (pwr/serial/Ethernet) and cable (uncut 3 meters; PUR 6.7 mm diameter) with interface module |
 | Indicator                 | : Status LED (Power, Lock)                                    |
 | Communication             | : UART 115200 baud serial 3,3V + Ethernet                     |
-| Protocols                 | : [Water Linked WebUI demo](https://dvl.demo.waterlinked.com/) + Water Linked API|
-| **ACOUSTIC / PERFORMANCE**  |                                                             |
+| Protocols                 | : [Water Linked WebUI demo](https://dvl.demo.waterlinked.com/) + Water Linked API |
+| **ACOUSTIC / PERFORMANCE**|                                                               |
 | Transducer frequency      | : 1 MHz                                                       |
 | Transducer setup          | : 4-beam convex Janus array                                   |
 | Transducer beam angle     | : 22.5 degrees                                                |
@@ -37,7 +34,26 @@ DVL - Doppler Velocity Logger - is a Hydro-acoustic unit which uses acoustic bea
 | Velocity resolution       | : 0.1 mm/s                                                    |
 | Long term accuracy        | : ±1.01 % (Standard version) or ±0.1 % (Performance version)  |
 
-## Hardware
+For detailed specs, technical details, engineering drawings, please refer to [Hardware Integration]()
+
+## Software Integration with BlueROV2
+
+Integration of the DVL-A50 into ArduPilot Companion currently exists as a branch to the ArduPilot Companion Git repository:
+
+[https://github.com/bluerobotics/companion/tree/dvl](https://github.com/bluerobotics/companion/tree/dvl)
+
+Follow these steps to use the DVL code:
+
+* Go to the DVL GUI "Configuration" page. In "Network configuration" set "Static IP" with IP address 192.168.2.95 (subnet prefix 24, gateway: 192.168.2.1 dns 192.168.2.1). Click "Apply" and then power cycle the DVL.
+* As of 01-06-2021, the installed companion version on the BlueROV2 is `0.0.24-14-gd62f472`. Current newest version is `0.0.26` but not installed due to this [unresolved bug](https://github.com/nschang/mr-dvl/issues/1#issue-911289826)). See [https://bluerobotics.com/learn/bluerov2-software-setup/#update-software](https://bluerobotics.com/learn/bluerov2-software-setup/#update-software) to check for updates. 
+* Make sure the CompanionPi is connected to the internet (Check this by visiting <http://192.168.2.2:2770/network>)
+* Navigate to [http://192.168.2.2:2770/git](http://192.168.2.2:2770/git)
+* Click "origin" -> "branches" -> "dvl"
+* Click "update"
+* Wait until the update is over and the Companion reboots
+* Refresh the page and "Water Linked" should show up in the navbar
+
+## Status Check
 
 ### LED Signals
 
@@ -47,7 +63,26 @@ DVL - Doppler Velocity Logger - is a Hydro-acoustic unit which uses acoustic bea
 
 * Fixed green light: DVL has bottom lock. The LED is mostly on and blinks quickly to show we are alive.
 
-## DVL data
+## DVL Communication Protocol
+
+Main Reference of this chapter: [DVL-Protocol by WaterLinked](https://waterlinked.github.io/dvl/dvl-protocol/)
+
+### web interface
+
+dvl web-GUI: http://192.168.2.95/#/
+
+dvl setting: http://192.168.2.2:2770/waterlinked
+
+| Control Variables    | description                                                                 |
+| ------------ | --------------------------------------------------------------------------- |
+| Driver Enable | Enables or disables the DVL Driver | 
+| DVL IP Address | Inital IP where the driver will try to find the DVL. The driver always attempts to find Waterlinked-dvl.local (mDNS hostname) in the local network, if that fails, it falls back to the IP address in this field. | 
+| Orientation | Orientation of the DVL: Down is the suggested use, where the DVL points to the ocean floor, Forward is an untested mode where the dvl is mounted forward to lock position to a vertical surface in front of it. | 
+| Use as Rangefinder | Allows the DVL to be used as a rangefinder (shown in QGC). | 
+| Restart DVL Service | Restarts the DVL service. | 
+| Set New Origin | Used for dead reckoning; this makes the ROV show up in QGC at the selected location. The position displayed in QGC is calculated by the autopilot independently of the position showed in the Water Linked DVL web interface, which is calculated by the DVL itself. | 
+| Status | Shows the current Driver status, useful for troubleshooting. | 
+
 
 ## Serial Protocol
 
