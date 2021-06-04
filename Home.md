@@ -6,7 +6,6 @@ DVL - Doppler Velocity Logger - is a Hydro-acoustic unit which uses acoustic bea
 
 ## DVL A50 Specs Summary  
 | **MECHANICAL**            |                                                               |
-|*-------------------------*|---------------------------------------------------------------|
 | Device diameter           | : 66 mm                                                       |
 | Device height             | : 25 mm                                                       |
 | Device weight (air)       | : 250 g                                                       |
