@@ -1,15 +1,41 @@
-# BlueROV DVL wiki
+# WaterLinked DVL A50 BlueROV2 Integration & Operation
 
-This is the repository of the DVL group for Marine Robotics at Jacobs University. The file 'dvl-history.md' is our main working doc.
+
 
 ## introduction
 
-DVL - Doppler Velocity Logger - is a Hydro-acoustic unit which uses acoustic beams to measure distance to bottom surface and the velocity which the unit is moving across the surface.
-
-The DVL estimates velocity relative to the sea bottom by sending acoustic waves from the four angled transducers and then measure the frequency shift (doppler effect) from the received echo. By combining the measurements of all four transducers and the time between each acoustic pulse, it is possible to very accurately estimate the speed and direction of movement.
+DVL - Doppler Velocity Logger - is a Hydro-acoustic unit which uses acoustic beams to measure distance to bottom surface and the velocity which the unit is moving across the surface. It estimates velocity relative to the sea bottom by sending acoustic waves from the four angled transducers and then measure the frequency shift (doppler effect) from the received echo. By combining the measurements of all four transducers and the time between each acoustic pulse, it is able to accurately estimate the speed and direction of the movement of vehicle.
 
 ## DVL A50 Specs: 
-range: 0.05-50 m
+| **MECHANICAL**            |                                                               |
+|---------------------------|---------------------------------------------------------------|
+| Device diameter           | : 66 mm                                                       |
+| Device height             | : 25 mm                                                       |
+| Device weight (air)       | : 250 grams                                                   |
+| Device weight (submerged) | : 185 grams                                                   |
+| Depth rating              | : 300 meters                                                  |
+| Materials                 | : Stainless steel 316 (housing) +  PEEK (transducer caps)     |
+| Operating temperature     | : -5 to 60 °C                                                 |
+| **ELECTRICAL / INTERFACE** |                                                            |
+| Input voltage             | : 10-30 V                                                     |
+| Power consumption         | : 0.25 A at 12V                                               |
+| Power-on current surge    | : 1.25 A at 12V                                               |
+| Physical interface        | : 8 wires (pwr/serial/Ethernet)                               |
+|                           | : 3 meter cable (PUR 6.7 mm diameter)   with interface module |
+| Indicator                 | : Status LED (Power, Lock)                                    |
+| Communication             | : UART 115200 baud serial 3,3V + Ethernet                     |
+| Protocols                 | : [Water Linked WebUI demo](https://dvl.demo.waterlinked.com/) + Water Linked API|
+| **ACOUSTIC / PERFORMANCE**  |                                                             |
+| Transducer frequency      | : 1 MHz                                                       |
+| Transducer setup          | : 4-beam convex Janus array                                   |
+| Transducer beam angle     | : 22.5 degrees                                                |
+| Ping rate                 | : 4-26 Hz (adaptive to altitude)                              |
+| Sensor assist             | : Integrated AHRS/IMU (Yost Labs TSS-NANO)                    |
+| Min altitude              | : 5 cm                                                        |
+| Max altitude              | : 50 meters (Performance at altitudes > 35 meter is dependent on seabed conditions, salinity levels etc.) |
+| Max velocity              | : 3.75 m/s                                                    |
+| Velocity resolution       | : 0.1 mm/s                                                    |
+| Long term accuracy        | : ±1.01 % (Standard version) or ±0.1 % (Performance version)  |
 
 ## Hardware
 
