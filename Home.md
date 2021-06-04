@@ -73,7 +73,7 @@ dvl web-GUI: http://192.168.2.95/#/
 
 dvl setting: http://192.168.2.2:2770/waterlinked
 
-<img src="/images/waterlinked-dvl.png" class="img-responsive img-center" style="max-height:600px;">
+<img src="https://raw.githubusercontent.com/bluerobotics/ardusub-gitbook/master/images/waterlinked-dvl.png" class="img-responsive img-center" style="max-height:600px;">
 
 | Control Variables    | description                                                                 |
 | ------------ | --------------------------------------------------------------------------- |
