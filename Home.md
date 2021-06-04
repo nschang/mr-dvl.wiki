@@ -33,7 +33,7 @@ DVL - Doppler Velocity Logger - is a Hydro-acoustic unit which uses acoustic bea
 | Max velocity              | : 3.75 m/s                                                    |
 | Velocity resolution       | : 0.1 mm/s                                                    |
 | Long term accuracy        | : ±1.01 % (Standard version) or ±0.1 % (Performance version)  |
-|*-------------------------*|---------------------------------------------------------------|
+
 For detailed specs, technical details, engineering drawings, please refer to [Hardware Integration]()
 
 ## Software Integration with BlueROV2
